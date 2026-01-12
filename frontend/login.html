@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Gym Sistema</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Bienvenido al Gym</h2>
+        <form onsubmit="event.preventDefault(); login();">
+            <input type="email" id="email" placeholder="Correo electrónico" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <button type="submit" class="btn-main">Entrar</button>
+        </form>
+        <p style="margin-top: 15px;">¿No tienes cuenta? <a href="register.html" style="color: var(--accent);">Regístrate aquí</a></p>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>

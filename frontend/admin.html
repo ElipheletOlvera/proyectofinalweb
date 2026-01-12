@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Gym Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--bg-medium);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--bg-light);
+        }
+        .nav-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: none;
+            color: var(--secondary-text);
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .nav-btn.active {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; animation: fadeIn 0.3s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .routine-actions { display: flex; gap: 10px; }
+        .btn-edit-small { background: var(--warning); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+        .btn-delete-small { background: var(--error); color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="admin-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1 style="color: var(--accent); margin: 0;">🛠️ Admin Gym</h1>
+            <button onclick="logout()" class="btn-secondary">Cerrar Sesión</button>
+        </header>
+
+        <nav class="admin-nav">
+            <button class="nav-btn active" onclick="showTab('tab-crear')">➕ Asignar Rutina</button>
+            <button class="nav-btn" onclick="showTab('tab-gestion')">📋 Gestionar Rutinas</button>
+        </nav>
+
+        <main>
+            <section id="tab-crear" class="admin-section active">
+                <div class="auth-container" style="max-width: 600px; margin: 0 auto; text-align: left;">
+                    <h2 id="formTitle">Nueva Rutina</h2>
+                    <input type="hidden" id="editId">
+                    
+                    <label>Cliente</label>
+                    <select id="selectCliente"></select>
+
+                    <label>Nombre del Entrenamiento</label>
+                    <input type="text" id="nombreRutina" placeholder="Ej. Empuje - Pecho/Tríceps">
+
+                    <label>Día</label>
+                    <select id="diaSemana">
+                        <option>Lunes</option><option>Martes</option><option>Miércoles</option>
+                        <option>Jueves</option><option>Viernes</option><option>Sábado</option><option>Domingo</option>
+                    </select>
+
+                    <label>Instrucciones (Ejercicios)</label>
+                    <textarea id="descripcion" rows="5" placeholder="Sentadillas 4x12..."></textarea>
+
+                    <label>Imágenes (URLs separadas por comas)</label>
+                    <input type="text" id="urlImagen" placeholder="url1.jpg, url2.jpg">
+
+                    <button class="btn-main" id="btnGuardar" onclick="guardarRutina()">Guardar Rutina</button>
+                    <button class="btn-secondary" id="btnCancelar" onclick="cancelarEdicion()" style="display:none; width:100%; margin-top:10px;">Cancelar Edición</button>
+                </div>
+            </section>
+
+            <section id="tab-gestion" class="admin-section">
+                <div class="card-rutina" style="border-left: none;">
+                    <h2>Lista de Rutinas Activas</h2>
+                    <div id="listaGestion">
+                        <p style="text-align: center; color: var(--secondary-text);">Cargando...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script>
+        function showTab(tabId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            // Quitar clase activa de botones
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Mostrar la seleccionada
+            document.getElementById(tabId).classList.add('active');
+            // Activar botón
+            event.currentTarget.classList.add('active');
+
+            if(tabId === 'tab-gestion') cargarRutinasGestion();
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

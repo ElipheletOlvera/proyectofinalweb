@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Rutinas - Gym Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Estilos específicos para asegurar que las secciones se vean bien */
+        .section-title {
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .logout-container {
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 30px;
+        }
+        #misExtrasSeleccionados {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        /* --- ESTILOS PARA EL MODAL DE IMAGEN (LIGHTBOX) --- */
+        .modal-overlay {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 10000; /* Por encima de todo */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active img {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* Estilo para indicar que la imagen es clicable */
+        .img-guia {
+            cursor: zoom-in;
+            transition: transform 0.2s;
+        }
+        .img-guia:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="margin-bottom: 40px; text-align: center;">
+            <h1 style="color: var(--accent); font-size: 2.5rem;">💪 Mis Rutinas</h1>
+            <p style="color: var(--secondary-text);">Bienvenido a tu plan de entrenamiento diario</p>
+        </header>
+        
+        <section>
+            <h2 class="section-title">📅 Mi Plan de Hoy</h2>
+            <div id="contenedorRutinas">
+                </div>
+        </section>
+
+        <section>
+            <h2 class="section-title" style="color: var(--info); margin-top: 40px;">⭐ Mis Extras Seleccionados</h2>
+            <div id="misExtrasSeleccionados">
+                <p style="color: var(--secondary-text);">Aún no has añadido extras para hoy.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title" style="text-align: center; margin-top: 60px; color: var(--accent-light);">🏋️ Catálogo de Ejercicios Extra</h2>
+            <p style="text-align: center; color: var(--secondary-text); margin-bottom: 30px;">
+                Personaliza tu rutina añadiendo ejercicios adicionales
+            </p>
+            <div id="catalogoExtras" class="grid-extras">
+                </div>
+        </section>
+
+        <div class="logout-container">
+            <button onclick="logout()" class="btn-secondary" style="background: var(--bg-light); padding: 10px 25px;">
+                Cerrar Sesión
+            </button>
+        </div>
+    </div>
+
+    <div id="modalImagen" class="modal-overlay" onclick="cerrarImagen()">
+        <span class="modal-close">&times;</span>
+        <img id="imgFull" src="" alt="Vista previa de ejercicio">
+    </div>
+
+    <script src="js/cliente.js"></script>
+    <script>
+        // Función de salida segura
+        function logout() {
+            if(confirm("¿Estás seguro de que quieres cerrar sesión?")) {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        // FUNCIONES PARA EL MODAL (Utilizadas por cliente.js)
+        function verImagenGrande(url) {
+            const modal = document.getElementById('modalImagen');
+            const imgFull = document.getElementById('imgFull');
+            imgFull.src = url;
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            document.body.style.overflow = 'hidden'; // Bloquea el scroll de fondo
+        }
+
+        function cerrarImagen() {
+            const modal = document.getElementById('modalImagen');
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Devuelve el scroll
+            }, 300);
+        }
+    </script>
+</body>
+</html>
